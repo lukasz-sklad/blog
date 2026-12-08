@@ -1,0 +1,99 @@
+---
+title: Deep Code CLI w akcji 🚀 Magiczny asystent AI prosto w Twoim terminalu ✨
+description: 'Pełny przewodnik po Deep Code CLI (@vegamo/deepcode-cli) – komendy slash, skróty klawiszowe, konfiguracja modeli DeepSeek V4 i MCP oraz praktyczne triki na co dzień.'
+summary: 'deepcode cli deepseek mcp terminal ai'
+date: Grudzień December 08 2026
+slug: deep-code-cli-komendy-skroty-konfiguracja
+pinned: false
+---
+
+# Deep Code CLI w akcji 🚀 Magiczny asystent AI prosto w Twoim terminalu ✨
+
+Czy znasz to uczucie, kiedy pracujesz w swoim ulubionym terminalu, palce tańczą po klawiaturze, a do rozwiązania trudnego problemu brakuje Ci tylko błyskotliwego partnera do kodowania – takiego, który rozumie cały Twój projekt, pamięta kontekst i potrafi bezpiecznie cofnąć nieudany eksperyment? Bez przeklikiwania się przez przeglądarkę, bez wybijania się z rytmu!
+
+Dokładnie taką magię wnosi do terminala **Deep Code CLI** (`@vegamo/deepcode-cli`)! 🧙‍♂️⚡ Poniżej znajdziesz kompletne zestawienie pomocy prosto z wnętrza programu (odczytane z dokumentacji wbudowanej `Read /home/deck/.nvm/versions/node/v24.18.0/lib/node_modules/@vegamo/deepcode-cli/bundled/deepcode-self-refer/references/READ…`) wraz ze zrzutami ekranu z rzeczywistej pracy narzędzia.
+
+![Ekran startowy Deep Code CLI v0.7.1](./images/deepcode-start.png)
+
+---
+
+## ✦ Pomoc Deep Code CLI
+
+### Komendy (slash)
+
+Wpisanie ukośnika `/` w polu wiadomości otwiera interaktywne menu wszystkich komend i umiejętności (*skills*). Oto pełna lista zaklęć, które masz pod ręką:
+
+| Komenda | Działanie |
+| --- | --- |
+| `/` | otwiera menu skills / komend |
+| `/new` | nowa rozmowa |
+| `/resume` | wybierz rozmowę historyczną, aby kontynuować |
+| `/continue` | kontynuuj bieżącą rozmowę lub wznów historyczną |
+| `/compact` | ręcznie skompresuj kontekst rozmowy |
+| `/copy` | skopiuj ostatnią odpowiedź do schowka |
+| `/model` | zmiana modelu, trybu myślenia i siły rozumowania |
+| `/experimental` | funkcje eksperymentalne (np. streszczenia łańcucha myśli) |
+| `/raw` | przełącz tryb wyświetlania (Normal / Lite / Raw) |
+| `/init` | zainicjuj plik AGENTS.md |
+| `/skills` | lista dostępnych skills |
+| `/mcp` | stan serwerów MCP i dostępne narzędzia |
+| `/undo` | przywróć kod i/lub rozmowę do wcześniejszego stanu |
+| `/exit` | wyjście (również podwójne `Ctrl+D`) |
+
+![Menu komend i skills po wpisaniu / w Deep Code CLI](./images/deepcode-commands.png)
+
+---
+
+### Skróty klawiszowe
+
+Prawdziwa szybkość w terminalu zaczyna się wtedy, gdy ręce nie muszą szukać myszki. Zapamiętaj tych kilka skrótów, a praca z Deep Code stanie się czystą przyjemnością:
+
+| Klawisz | Działanie |
+| --- | --- |
+| `Enter` | wyślij wiadomość |
+| `Shift+Enter` / `Ctrl+J` | nowa linia |
+| `Ctrl+V` (Windows: `Alt+V`) | wklej obraz ze schowka |
+| `Ctrl+Y` | skopiuj tekst z pola do schowka |
+| `Esc` | przerwij bieżącą odpowiedź modelu |
+| `Ctrl+D` ×2 | wyjdź |
+
+---
+
+### Najczęstsze pytania
+
+* **Konfiguracja** — `~/.deepcode/settings.json` (`env.MODEL`/`BASE_URL`/`API_KEY`, `thinkingEnabled`, `reasoningEffort`), wspólna z wtyczką VSCode.
+* **Modele** — `deepseek-v4-pro`, `deepseek-v4-flash`, `deepseek-v4-flash-vision-exp`, `deepseek-flash` (V4.1-Flash: natywne obrazy, 1M kontekstu) i inne kompatybilne z OpenAI.
+* **MCP** — pole `mcpServers` w `settings.json`, weryfikacja przez `/mcp`.
+* **Powiadomienia** — pole `notify` = ścieżka do skryptu (Slack/Feishu/powiadomienia systemowe).
+* **Uprawnienia** — pole `permissions`: per-zakres `allow` / `ask` / `deny` (nie tylko tryb YOLO).
+* **Wyszukiwanie w sieci** — `deepseekSearchApiEnabled: true` lub własny skrypt przez `webSearchTool`.
+
+Więcej: [https://github.com/lessweb/deepcode-cli](https://github.com/lessweb/deepcode-cli) (Issues: tam zgłaszaj błędy).
+
+---
+
+## Praktyczne triki prosto z warsztatu 🛠️
+
+### Jak wznowić przerwaną odpowiedź?
+
+Jeśli zdarzy Ci się przerwać generowanie odpowiedzi albo chcesz wrócić do wątku po krótkiej przerwie, nie musisz tłumaczyć wszystkiego od zera. Wpisz po prostu:
+
+```plaintext
+/continue
+```
+
+Albo napisz mu krótko „kontynuuj” — jak widać z listy komend, `/continue` jest dokładnie od wznawiania bieżącej rozmowy, jeśli przerwałeś ją w trakcie generowania.
+
+![Przełącznik modeli i siły rozumowania /model w Deep Code CLI](./images/deepcode-model.png)
+
+### Dwie super przydatne funkcje dla Twojego setupu (`@vegamo/deepcode-cli`)
+
+Przy okazji z tego `/help` wyszły dwie super przydatne rzeczy dla Twojego setupu (`@vegamo/deepcode-cli`):
+
+1. **`/model`** – możesz tym przełączać tryb myślenia (`thinkingEnabled`) i siłę rozumowania (`reasoningEffort`) na żywo w trakcie pracy, bez konieczności wychodzenia z programu i edytowania `settings.json`! Jak czujesz, że przy prostszym zadaniu `max` niepotrzebnie muli, zmieniasz na chwilę na `medium` lub `flash`, a przy grubszej architekturze wracasz na `pro` + `max`.
+2. **`/undo`** – cofa kod i/lub rozmowę do wcześniejszego stanu, więc masz bezpiecznik, gdyby model poszedł w złą stronę.
+
+<br/>
+<button onClick={() => alert("Dziękuję za przeczytanie artykułu o Deep Code CLI 👍")}>
+  Terminal z takim wsparciem AI to zupełnie nowy poziom kodowania. Wypróbuj Deep Code CLI w swoim projekcie! Do zobaczenia w następnym wpisie! 🧙‍♂️🌟
+</button>
