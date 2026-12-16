@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 
 const ChristmasMood = () => {
-  const [isActive, setIsActive] = useState(false);
+  const [showSanta, setShowSanta] = useState(false);
+  const [showSnow, setShowSnow] = useState(false);
 
   useEffect(() => {
     const checkDate = () => {
@@ -9,47 +10,50 @@ const ChristmasMood = () => {
       const month = now.getMonth(); // 0 = Styczeń, 11 = Grudzień
       const day = now.getDate();
 
-      // Logika: Aktywny od 17 Grudnia (11) do 31 Grudnia ORAZ od 1 Stycznia (0) do 6 Stycznia
-      const isDecemberRange = month === 11 && day >= 17;
+      // Mikołaj z choinką od 6 Grudnia, śnieg od 16 Grudnia - oba do 6 Stycznia
+      // Data Mikołaja musi się zgadzać z isChristmas w EchoTerminal.js (robi mu miejsce w rogu)
       const isJanuaryRange = month === 0 && day <= 6;
 
-      if (isDecemberRange || isJanuaryRange) {
-        setIsActive(true);
-      }
+      setShowSanta((month === 11 && day >= 6) || isJanuaryRange);
+      setShowSnow((month === 11 && day >= 16) || isJanuaryRange);
     };
 
     checkDate();
   }, []);
 
-  if (!isActive) return null;
+  if (!showSanta && !showSnow) return null;
 
-  // Generowanie płatków śniegu
-  const snowflakes = Array.from({ length: 50 }).map((_, i) => {
-    const style = {
-      left: `${Math.random() * 100}vw`,
-      animationDuration: `${Math.random() * 5 + 5}s`, // 5-10s spadania
-      animationDelay: `${Math.random() * 5}s`,
-      fontSize: `${Math.random() * 10 + 10}px`,
-      opacity: Math.random() * 0.7 + 0.3,
-    };
-    return (
-      <div key={i} className="snowflake" style={style}>
-        ❄
-      </div>
-    );
-  });
+  // Losowe parametry płatków śniegu
+  const snowflakes = Array.from({ length: 50 }).map(() => ({
+    left: `${Math.random() * 100}vw`,
+    animationDuration: `${Math.random() * 5 + 5}s`, // 5-10s spadania
+    animationDelay: `${Math.random() * 5}s`,
+    fontSize: `${Math.random() * 10 + 10}px`,
+    opacity: Math.random() * 0.7 + 0.3,
+  }));
 
   return (
     <>
       {/* Kontener śniegu - nie blokuje klikania */}
-      <div className="snow-container">{snowflakes}</div>
+      {/* Płatki muszą być w tym samym JSX co <style jsx>, inaczej nie dostaną stylów i nie spadają */}
+      {showSnow && (
+        <div className="snow-container">
+          {snowflakes.map((style, i) => (
+            <div key={i} className="snowflake" style={style}>
+              ❄
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Dekoracja w rogu */}
-      <div className="christmas-corner">
-        <span className="tree">🎄</span>
-        <span className="santa">🎅</span>
-        <div className="ho-ho-ho">Ho! Ho! Ho!</div>
-      </div>
+      {showSanta && (
+        <div className="christmas-corner">
+          <span className="tree">🎄</span>
+          <span className="santa">🎅</span>
+          <div className="ho-ho-ho">Ho! Ho! Ho!</div>
+        </div>
+      )}
 
       <style jsx>{`
         .snow-container {
