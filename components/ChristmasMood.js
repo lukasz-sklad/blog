@@ -1,27 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { getChristmasDecorations } from '../utils/christmas';
 
 const ChristmasMood = () => {
-  const [showSanta, setShowSanta] = useState(false);
-  const [showSnow, setShowSnow] = useState(false);
+  const [show, setShow] = useState({ santa: false, snow: false, tree: false });
 
+  // Data dopiero w przeglądarce - HTML powstaje wcześniej, podczas budowania strony
   useEffect(() => {
-    const checkDate = () => {
-      const now = new Date();
-      const month = now.getMonth(); // 0 = Styczeń, 11 = Grudzień
-      const day = now.getDate();
-
-      // Mikołaj z choinką od 6 Grudnia, śnieg od 16 Grudnia - oba do 6 Stycznia
-      // Data Mikołaja musi się zgadzać z isChristmas w EchoTerminal.js (robi mu miejsce w rogu)
-      const isJanuaryRange = month === 0 && day <= 6;
-
-      setShowSanta((month === 11 && day >= 6) || isJanuaryRange);
-      setShowSnow((month === 11 && day >= 16) || isJanuaryRange);
-    };
-
-    checkDate();
+    setShow(getChristmasDecorations());
   }, []);
 
-  if (!showSanta && !showSnow) return null;
+  if (!show.santa && !show.snow && !show.tree) return null;
 
   // Losowe parametry płatków śniegu
   const snowflakes = Array.from({ length: 50 }).map(() => ({
@@ -36,7 +24,7 @@ const ChristmasMood = () => {
     <>
       {/* Kontener śniegu - nie blokuje klikania */}
       {/* Płatki muszą być w tym samym JSX co <style jsx>, inaczej nie dostaną stylów i nie spadają */}
-      {showSnow && (
+      {show.snow && (
         <div className="snow-container">
           {snowflakes.map((style, i) => (
             <div key={i} className="snowflake" style={style}>
@@ -47,11 +35,11 @@ const ChristmasMood = () => {
       )}
 
       {/* Dekoracja w rogu */}
-      {showSanta && (
+      {(show.santa || show.tree) && (
         <div className="christmas-corner">
-          <span className="tree">🎄</span>
-          <span className="santa">🎅</span>
-          <div className="ho-ho-ho">Ho! Ho! Ho!</div>
+          {show.tree && <span className="tree">🎄</span>}
+          {show.santa && <span className="santa">🎅</span>}
+          {show.santa && <div className="ho-ho-ho">Ho! Ho! Ho!</div>}
         </div>
       )}
 

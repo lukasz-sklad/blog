@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
+import { getChristmasDecorations } from '../utils/christmas';
 
 const RADIO_STATIONS = {
   'antyradio': 'https://an.cdn.eurozet.pl/ant-web.mp3',
@@ -66,8 +67,7 @@ const EchoTerminal = () => {
   }, []);
 
   useEffect(() => {
-    const now = new Date();
-    setIsChristmas((now.getMonth() === 11 && now.getDate() >= 6) || (now.getMonth() === 0 && now.getDate() <= 6));
+    setIsChristmas(getChristmasDecorations().santa); // Mikołaj zajmuje dolny róg, więc ikony idą na górę
     audioRef.current = new Audio();
     audioRef.current.crossOrigin = "anonymous";
     return () => { if (audioRef.current) audioRef.current.src = ''; };
