@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
 import { getChristmasDecorations } from '../utils/christmas';
+import AmpVisualizer from './AmpVisualizer';
 
 const RADIO_STATIONS = {
   'antyradio': 'https://an.cdn.eurozet.pl/ant-web.mp3',
@@ -56,6 +57,7 @@ const EchoTerminal = () => {
   const audioRef = useRef(null);
   const [theme, setTheme] = useState('dark');
   const [isChristmas, setIsChristmas] = useState(false);
+  const [amp, setAmp] = useState(null); // działający Webamp - dla wizualizacji w terminalu
 
   useEffect(() => {
     if (typeof window !== 'undefined' && !window.pdfjsLib) {
@@ -369,6 +371,8 @@ const EchoTerminal = () => {
             });
             
             await webamp.renderWhenReady(webampDom);
+            setAmp(webamp);
+            webamp.onClose(() => setAmp(current => (current === webamp ? null : current)));
             
             // Zapisywanie stanu układu okien do localStorage
             if (webamp.store) {
@@ -497,6 +501,7 @@ const EchoTerminal = () => {
         </div>
         <div />
       </div>
+      {amp && <AmpVisualizer webamp={amp} theme={theme} />}
       <div ref={outputRef} className="flex-grow p-4 overflow-y-auto whitespace-pre-wrap font-mono text-sm">
         {history.map((l, i) => {
           if (l.type === 'link') {
